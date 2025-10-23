@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Task Detail - {{ task.title }}{% endblock %}
+
+{% block content %}
+<h2>Task Details</h2>
+
+<div>
+    <h3>{{ task.title }}</h3>
+    <p><strong>Status:</strong> 
+        {% if task.completed %}
+            ✅ Completed
+        {% else %}
+            ⏳ In Progress
+        {% endif %}
+    </p>
+    {% if task.description %}
+        <p><strong>Description:</strong></p>
+        <p>{{ task.description|linebreaksbr }}</p>
+    {% endif %}
+    <p><small>Created on: {{ task.created_at|date:"M d, Y H:i" }}</small></p>
+
+    <div class="actions" style="margin-top: 20px;">
+        <a href="{% url 'todos:list' %}" class="btn" style="background: #6c757d;">Back to List</a>
+        <a href="{% url 'todos:update' pk=task.pk %}" class="btn edit">Edit Task</a>
+        <a href="{% url 'todos:delete' pk=task.pk %}" class="btn" style="background: #f44336;">Delete Task</a>
+    </div>
+</div>
+{% endblock %}

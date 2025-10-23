@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Task List{% endblock %}
+
+{% block content %}
+<h2>All Tasks</h2>
+<p><a href="{% url 'todos:create' %}" class="btn">➕ Create New Task</a></p>
+
+{% if tasks %}
+    <div class="task-list">
+        {% for task in tasks %}
+            <div class="task-list-item {% if task.completed %}completed{% endif %}">
+                <div class="task-info">
+                    <h3><a href="{% url 'todos:detail' pk=task.pk %}" style="text-decoration: none; color: inherit;">{{ task.title }}</a></h3>
+                    <small>Created: {{ task.created_at|date:"M d, Y H:i" }}</small>
+                </div>
+                <div class="actions">
+                    <form method="post" action="{% url 'todos:toggle_complete' pk=task.pk %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="toggle">
+                            {% if task.completed %}
+                                Mark Incomplete
+                            {% else %}
+                                Mark Complete
+                            {% endif %}
+                        </button>
+                    </form>
+                    
+                    <a href="{% url 'todos:update' pk=task.pk %}" class="btn edit">Edit</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No tasks found. Time to create one!</p>
+{% endif %}
+{% endblock %}

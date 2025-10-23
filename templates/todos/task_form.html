@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form.instance.pk %}Edit Task{% else %}Create New Task{% endif %}{% endblock %}
+
+{% block content %}
+<h2>{% if form.instance.pk %}Edit Task: {{ form.instance.title }}{% else %}Create New Task{% endif %}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {% if form.non_field_errors %}
+        <div class="errorlist">
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="form-group">
+        {{ form.title.errors }}
+        <label for="{{ form.title.id_for_label }}">Title:</label>
+        {{ form.title }}
+    </div>
+
+    <div class="form-group">
+        {{ form.description.errors }}
+        <label for="{{ form.description.id_for_label }}">Description (Optional):</label>
+        {{ form.description }}
+    </div>
+
+    {% if form.instance.pk %}
+        <div class="form-group">
+            {{ form.completed.errors }}
+            <label for="{{ form.completed.id_for_label }}">
+                {{ form.completed }} Completed
+            </label>
+        </div>
+    {% endif %}
+
+    <div class="actions">
+        <button type="submit" class="btn">Save Task</button>
+        <a href="{% url 'todos:list' %}" class="btn" style="background: #6c757d;">Cancel</a>
+    </div>
+</form>
+{% endblock %}
